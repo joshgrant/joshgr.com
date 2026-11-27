@@ -40,7 +40,7 @@ export const site = {
     {
       name: 'Seedling',
       description: 'Daily planner for iOS',
-      href: 'https://apps.apple.com/us/app/seedling-daily-planner/id1516093618',
+      href: '/seedling/',
       icon: 'Seedling',
       featured: true
     },

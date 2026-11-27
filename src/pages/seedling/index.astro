@@ -1,0 +1,281 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import icon from '../../../designs/app_icons/5_Seedling.png';
+import badge from '../../assets/seedling/app-store-badge.svg';
+import tasks from '../../assets/seedling/tasks.png';
+import pull from '../../assets/seedling/pull.png';
+import schedule from '../../assets/seedling/schedule.png';
+import focus from '../../assets/seedling/focus.png';
+
+// Rendered with Rotato from the simulator's demo day (-UITesting -DemoData), iPhone 18 Pro, transparent background.
+
+const appStore = 'https://apps.apple.com/us/app/seedling-daily-planner/id1516093618';
+const ogImage = await getImage({ src: icon, width: 512, height: 512, format: 'png' });
+
+// Colors from the iOS app: Code/Core/DesignSystem/Resources/Colors.xcassets (light appearance, sRGB).
+const features = [
+  {
+    title: 'Start your day with a focus',
+    body: 'Write down what matters most, then everything else. Nothing to set up, nothing to learn.',
+    points: [
+      'Start each day with Priorities and To do, or make your own sections',
+      'Pull unfinished tasks into today, or have them move over automatically',
+      "See today's remaining tasks as a badge on the app icon",
+    ],
+    image: pull,
+    alt: "Seedling on iPhone, pulling yesterday's unfinished tasks into today",
+    color: 'var(--seed-accent)',
+  },
+  {
+    title: 'and a plan.',
+    body: 'Give your day a shape, one hour at a time.',
+    points: [
+      'Plan your day hour by hour with time blocks',
+      'Set how long each block lasts and how tall each row is',
+      'Drag a task onto your schedule to give it a time',
+    ],
+    image: schedule,
+    alt: "Seedling's hour-by-hour schedule on iPhone",
+    color: 'var(--seed-water)',
+  },
+  {
+    title: 'Keep on track, and on time',
+    body: 'The small things that make a day go well, on the same page as everything else.',
+    points: [
+      'Focus sessions and breaks with system alarms, so you hear them even when Seedling is closed',
+      'Follow the timer on the Lock Screen and in the Dynamic Island',
+      'Count glasses of water and choose your glass size. Water syncs with Apple Health',
+      'Log breakfast, lunch, dinner and snacks, and write about how it went',
+    ],
+    image: focus,
+    alt: "A Seedling focus session running on iPhone, between today's water and notes",
+    color: 'var(--seed-meal)',
+  },
+];
+
+const details = [
+  { title: 'Find anything', body: "Search every day's tasks, schedule, meals and notes. Jump to any date, or swipe back to yesterday." },
+  { title: 'Widgets', body: "Today's schedule, water and meals on your Home Screen and Lock Screen. Add a task or log a glass of water without opening the app." },
+  { title: 'Notes', body: 'Write about your day, with bold, italic, underline, strikethrough and highlight.' },
+  { title: 'iPhone and iPad', body: 'Syncs between your iPhone and iPad with iCloud.' },
+  { title: 'Make it yours', body: 'Monospaced and lowercase text styles, light and dark mode.' },
+  { title: 'Yours to keep', body: 'Export all your data anytime. In English, French, Spanish, Italian and German.' },
+];
+
+const quotes = [
+  'Simple and straight to the point… Would give it six stars if I could!!',
+  'This is a perfect planner for people that gets easily distracted… i love it!',
+];
+
+const badgeLink = 'inline-block rounded-[10px] transition-opacity hover:opacity-80';
+---
+<Base title="Seedling" description="Plant a seed of focus each morning. Seedling is a calm daily planner for iPhone and iPad: tasks, a schedule, meals, water, focus sessions and notes on one page." wide>
+  <Fragment slot="head">
+    <meta name="apple-itunes-app" content="app-id=1516093618" />
+    <meta property="og:image" content={new URL(ogImage.src, Astro.site)} />
+  </Fragment>
+
+  <article class="seedling flex flex-col gap-24">
+    <!-- 1 · The promise -->
+    <header class="flex flex-col items-start">
+      <Image src={icon} alt="" width={96} height={96} class="seed-icon mb-7 size-24 rounded-[22px]" loading="eager" />
+      <h1 class="text-[40px] leading-[1.12] font-semibold tracking-[-0.028em]">Seedling</h1>
+      <p class="mt-3 text-[26px] leading-[1.3] font-medium tracking-[-0.015em] text-balance">Plant a seed of focus each morning.</p>
+      <p class="mt-4 max-w-[560px] text-pretty text-muted">
+        Seedling puts your whole day on one calm page: what to do, when to do it, what you ate, how much water you
+        drank, and how it went.
+      </p>
+      <a href={appStore} class:list={[badgeLink, 'mt-8']}>
+        <img src={badge.src} alt="Download on the App Store" width="144" height="48" class="h-12 w-auto" />
+      </a>
+      <p class="mt-4 text-[15px] text-muted">Free for your first 100 days. No account, no ads, no tracking.</p>
+
+      <div class="seed-panel seed-stage mt-12 w-full" style="--panel: var(--seed-tint)">
+        <Image src={tasks} alt="Today's tasks in Seedling on iPhone: Priorities and To do" widths={[300, 600]} sizes="300px" class="seed-phone" loading="eager" />
+      </div>
+    </header>
+
+    <!-- 2 · The obstacle, 3 · the villain -->
+    <section class="max-w-[620px]">
+      <p class="intro text-balance">
+        Most planners want to be your whole life: an account, a subscription, a dozen integrations, notifications about
+        your notifications. You end up planning the planner instead of your day.
+      </p>
+      <p class="mt-5 text-muted">Seedling is one page. Fill it in, close it, go live your day.</p>
+    </section>
+
+    <!-- 4 · How it works -->
+    <section class="flex flex-col gap-20" aria-label="How it works">
+      {features.map((feature, i) => (
+        <div class="grid items-center gap-10 md:grid-cols-2">
+          <div class:list={['flex flex-col', i % 2 === 1 && 'md:order-2']}>
+            <h2 class="text-[26px] leading-[1.2] font-semibold tracking-[-0.02em] text-balance">{feature.title}</h2>
+            <p class="mt-3 text-muted">{feature.body}</p>
+            <ul class="seed-checks mt-6" style={`--panel: ${feature.color}`}>
+              {feature.points.map((point) => <li>{point}</li>)}
+            </ul>
+          </div>
+          <div class="seed-panel" style={`--panel: ${feature.color}`}>
+            <Image src={feature.image} alt={feature.alt} widths={[260, 520]} sizes="260px" class="seed-phone" />
+          </div>
+        </div>
+      ))}
+    </section>
+
+    <!-- 5 · How it's different -->
+    <section>
+      <div class="max-w-[620px]">
+        <h2 class="text-[26px] leading-[1.2] font-semibold tracking-[-0.02em]">Everything for the day. Nothing else.</h2>
+        <p class="mt-3 text-muted">
+          Not a calendar, not a task database. One page per day, the way a paper planner works, with a few tricks paper
+          can't do.
+        </p>
+      </div>
+      <ul class="mt-8 grid border-t border-hairline sm:grid-cols-2 sm:gap-x-10">
+        {details.map((detail) => (
+          <li class="border-b border-hairline py-5">
+            <h3 class="font-semibold">{detail.title}</h3>
+            <p class="mt-1 text-muted">{detail.body}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- 6 · Proof -->
+    <section class="flex flex-col gap-8">
+      <p>
+        <span class="block text-[56px] leading-none font-semibold tracking-[-0.035em] tabular-nums" style="color: var(--seed-tint)">111,906</span>
+        <span class="mt-2 block text-muted">downloads since 2020</span>
+      </p>
+      <div class="grid gap-6 sm:grid-cols-2">
+        {quotes.map((quote) => (
+          <figure class="rounded-[12px] bg-wash p-6">
+            <p class="text-[15px] tracking-[0.1em]" style="color: var(--seed-accent)" aria-label="Five stars">★★★★★</p>
+            <blockquote class="mt-3 text-[19px] leading-[1.45] text-pretty">“{quote}”</blockquote>
+            <figcaption class="mt-3 text-[15px] text-muted">App Store review</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <!-- 7 · Why trust me -->
+    <section class="max-w-[620px]">
+      <h2 class="text-[26px] leading-[1.2] font-semibold tracking-[-0.02em]">Made by one person</h2>
+      <p class="mt-3">
+        Hi, I'm Josh. I made Seedling in 2020, and I'm still the one making it. After seven years, I finally gave it
+        the update it deserved (<a href="/writing/seedling-beta/" class="link">here's why it took so long</a>).
+      </p>
+      <p class="mt-4">
+        No account, no ads, no tracking. Your plans stay on your devices and in your own iCloud. I can't see them, and
+        I don't want to. <a href="/seedling/privacy/" class="link">Privacy policy</a>.
+      </p>
+      <p class="mt-4">Questions or ideas? Use Share feedback in Settings. I read every message.</p>
+    </section>
+
+    <!-- 8 · Why now -->
+    <section class="max-w-[620px]">
+      <h2 class="text-[26px] leading-[1.2] font-semibold tracking-[-0.02em]">Seedling 2 is here</h2>
+      <p class="mt-3">
+        Rebuilt from the ground up: iCloud sync, widgets, a Pomodoro timer with real alarms, search across every day,
+        and all your 1.0 plans brought along.
+      </p>
+      <p class="mt-4 text-muted">
+        Planning with Seedling 1.0 already? Your plans come with you and you're unlocked automatically.
+      </p>
+    </section>
+
+    <!-- 9 · What have I got to lose -->
+    <section class="max-w-[620px]">
+      <h2 class="text-[26px] leading-[1.2] font-semibold tracking-[-0.02em]">Fair pricing</h2>
+      <p class="mt-3">
+        Seedling is free for your first 100 days of planning. After that, a one-time unlock lets you keep adding new
+        days. No subscription. Everything you've written stays yours either way.
+      </p>
+    </section>
+
+    <!-- 10 · The offer -->
+    <section class="flex flex-col items-center border-t border-rule pt-20 text-center">
+      <Image src={icon} alt="" width={72} height={72} class="seed-icon size-18 rounded-[16px]" />
+      <h2 class="mt-6 text-[32px] leading-[1.15] font-semibold tracking-[-0.025em]">Plant a seed of focus.</h2>
+      <p class="mt-3 text-muted">Free for 100 days. One-time unlock after that.</p>
+      <a href={appStore} class:list={[badgeLink, 'mt-7']}>
+        <img src={badge.src} alt="Download on the App Store" width="144" height="48" class="h-12 w-auto" loading="lazy" />
+      </a>
+      <p class="mt-5 text-[15px] text-muted">For iPhone and iPad.</p>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .seedling {
+    --seed-tint: #179e68;
+    --seed-accent: #ff8142;
+    --seed-water: #169c8e;
+    --seed-meal: #00665c;
+  }
+
+  .seed-icon {
+    filter: drop-shadow(0 12px 20px rgb(23 158 104 / 0.25));
+  }
+
+  /* Flat colored panel; the phone rises from the bottom edge and bleeds off it. */
+  .seed-panel {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    height: 400px;
+    padding-top: 40px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--panel);
+  }
+
+  .seed-stage {
+    height: clamp(380px, 52vw, 460px);
+  }
+
+  .seed-phone {
+    width: 260px;
+    height: auto;
+    filter: drop-shadow(0 24px 40px rgb(0 0 0 / 0.22));
+  }
+
+  .seed-stage .seed-phone {
+    width: 300px;
+  }
+
+  .seed-checks li {
+    position: relative;
+    padding: 10px 0 10px 24px;
+    border-top: 1px solid var(--color-hairline);
+  }
+
+  .seed-checks li:last-child {
+    border-bottom: 1px solid var(--color-hairline);
+  }
+
+  .seed-checks li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: calc(10px + 0.5lh - 5px);
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: var(--panel);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .seed-stage .seed-phone {
+      animation: seed-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
+    }
+
+    @keyframes seed-rise {
+      from {
+        opacity: 0;
+        transform: translateY(48px);
+      }
+    }
+  }
+</style>
